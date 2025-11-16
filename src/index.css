@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .glow {
+    box-shadow: 0 0 20px var(--color-accent-glow);
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #00bcd4, #38bdf8, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+
+@layer base {
+  body {
+    @apply bg-[#06061a] text-white antialiased;
+    background: radial-gradient(circle at top left, #0f0f3a 0%, #06061a 60%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,255,255,0.2); }
+  50% { box-shadow: 0 0 40px rgba(0,255,255,0.6); }
+}
+.glow {
+  animation: glow 3s infinite ease-in-out;
+}
